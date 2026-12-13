@@ -11,7 +11,6 @@
 
 #include <algorithm>
 
-// utiliser struct Parameters et TapeWriterDSP::SetParam pour ne pas dupliquer les infos ?
 TapeWriter::TapeWriter(const InstanceInfo& info) : iplug::Plugin(info, MakeConfig(TaWr_kNumParams, kNumPresets))
 {
   GetParam(TaWr_kGain)->InitDouble("Gain", 0.3, 0.1, 0.999, 0.001);

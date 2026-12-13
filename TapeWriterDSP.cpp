@@ -18,7 +18,6 @@ namespace
   constexpr const char* kParamNames[] = { "gain", "boost", "volume", "filter", "tone", "footsw"};
 
   // Valeurs initiales de TapeWriter.cpp, normalisées 0..1.
-  // valeurs redondantes avec Parameters dans TapeWriterDPS.h ! Est-ce que l'on peut se passer de l'un ou de l'autres ?
   constexpr float kParamDefaults[] = { 0.3f, 0.5f, 0.5f, 0, 1.0f, 1 };
 
   inline float Clamp01(float val) { return std::clamp(val, 0.0f, 1.0f); }
