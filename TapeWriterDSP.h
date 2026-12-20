@@ -24,7 +24,6 @@ enum TaWr_EParams
 enum TaWr_EControlTags
 {
 	TaWr_kCtrlInputLED = 0,
-	TaWr_kCtrlOutputLED,
 	TaWr_kCtrlLED,
 	TaWr_kNumLeds
 };

@@ -1,12 +1,12 @@
 #define PLUG_NAME "Tape Writer"
 #define PLUG_MFR "FMR-Labs"
-#define PLUG_VERSION_HEX 0x00010000
-#define PLUG_VERSION_STR "1.0.0"
+#define PLUG_VERSION_HEX 0x00010001
+#define PLUG_VERSION_STR "1.0.1"
 #define PLUG_UNIQUE_ID 'TaWr'
 #define PLUG_MFR_ID 'FMRL'
 #define PLUG_URL_STR "https://github.com/FMR-Labs"
 #define PLUG_EMAIL_STR "FMRLabsVST@gmail.com"
-#define PLUG_COPYRIGHT_STR "Copyright 2026 FMR"
+#define PLUG_COPYRIGHT_STR "Copyright 2026 FMR Labs"
 #define PLUG_CLASS_NAME TapeWriter
 
 #define BUNDLE_NAME "Tape Writer"
@@ -38,6 +38,11 @@
 #define AUV2_VIEW_CLASS_STR "TapeWriter_View"
 
 #define VST3_SUBCATEGORY "Fx|Distortion"
+
+#define CLAP_MANUAL_URL "https://github.com/FMR-Labs/TapeWriter"
+#define CLAP_SUPPORT_URL "https://github.com/FMR-Labs/TapeWriter"
+#define CLAP_DESCRIPTION "Inspired by the legendary Echoplex preamp"
+#define CLAP_FEATURES "audio-effect", "distortion", "mono", "stereo"
 
 #define APP_NUM_CHANNELS 2
 #define APP_N_VECTOR_WAIT 0

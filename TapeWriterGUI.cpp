@@ -48,7 +48,6 @@ void TapeWriterGUI::Build(iplug::igraphics::IGraphics* pGraphics, float x, float
 
 	pGraphics->AttachControl(new IBKnobControl(gainKnob, knobBitmap, slot + TaWr_kGain));
 	pGraphics->AttachControl(new IBKnobControl(boostKnob, knobBitmap, slot + TaWr_kBoost));
-//	if( displayLed )	pGraphics->AttachControl(new ILEDControl(volumeLed, LedVerte), slot + TaWr_kCtrlOutputLED + kNumStartLED);
 	pGraphics->AttachControl(new IBKnobControl(volumeKnob, knobBitmap, slot + TaWr_kVolume));
 
 	pGraphics->AttachControl(new IBKnobControl(filterSwitch, switchBitmap, slot + TaWr_kFilter));

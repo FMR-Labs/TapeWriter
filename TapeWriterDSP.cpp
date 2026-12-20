@@ -14,7 +14,7 @@ using iplug::sample;
 
 namespace
 {
-  // Ordre = EParams du VST3 autonome (hors footswitch). Noms stables : ne jamais les renommer.
+  // Ordre = EParams du VST3 autonome. Noms stables : ne jamais les renommer.
   constexpr const char* kParamNames[] = { "gain", "boost", "volume", "filter", "tone", "footsw"};
 
   // Valeurs initiales de TapeWriter.cpp, normalisées 0..1.
@@ -154,7 +154,6 @@ void TapeWriterDSP::levelColorLed(int led, float level, float fullScale, float g
 void TapeWriterDSP::ProcessEngine(sample** inputs, sample** outputs, int nFrames, int nChans, const Parameters& params)
 {
   float inputPeak = 0.0f;
-  float outputPeak = 0.0f;
 
   mDrive->Request(params.filter);
 
@@ -173,24 +172,20 @@ void TapeWriterDSP::ProcessEngine(sample** inputs, sample** outputs, int nFrames
       if( params.footSw == 1 )
 	  {
         SetLed(TaWr_kCtrlLED, LedRouge, 1.0f, 0);
-	    const float input = inputs[c][s];
+	    const float input = static_cast<float>(inputs[c][s]);
+		
         inputPeak = std::max(inputPeak, std::fabs(input));
 	    levelColorLed(TaWr_kCtrlInputLED, inputPeak, 4.5f, moins9dB, moins3dB);
 
         const float out1stStage = mDrive->Process(c, std::clamp(input, -4.5f, 4.5f), currentGain);
-        const float output = currentVolume * mBoost->Process(c, out1stStage, currentBoost);
 	    
-        outputPeak = std::max(outputPeak, std::fabs(output));
-	    levelColorLed(TaWr_kCtrlOutputLED, outputPeak, 2.0f, moins9dB, moins3dB);
-
-	  	outputs[c][s] = output;
+	  	outputs[c][s] = currentVolume * mBoost->Process(c, out1stStage, currentBoost);
 	  }
       else
       {
         outputs[c][s] = inputs[c][s];
         SetLed(TaWr_kCtrlLED, LedRouge, 0.0f, 0);
         SetLed(TaWr_kCtrlInputLED, LedVerte, 0.0f, 0);
-        SetLed(TaWr_kCtrlOutputLED, LedVerte, 0.0f, 0);
       }
     }
   }
